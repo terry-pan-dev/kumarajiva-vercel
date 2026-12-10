@@ -197,6 +197,7 @@ describe('export → import round trip', () => {
           targetText: 'The Buddha told Ānanda, "listen"',
           author: '翻譯團隊',
           discussion: 'the standard rendering,\nkept for consistency',
+          translationDate: '2024-05-01',
         }),
         makeTranslation({ id: 't2', term: 'the Awakened One', sourceName: 'S', volume: '1', discussion: null }),
       ],
@@ -216,8 +217,13 @@ describe('export → import round trip', () => {
     expect(glossariesToExportRows(entries)[0]).toMatchObject({
       TranslationUUID: 't1',
       Discussion: 'the standard rendering,\nkept for consistency',
+      TranslationDate: '2024-05-01',
     });
-    expect(glossariesToExportRows(entries)[1]).toMatchObject({ TranslationUUID: 't2', Discussion: '' });
+    expect(glossariesToExportRows(entries)[1]).toMatchObject({
+      TranslationUUID: 't2',
+      Discussion: '',
+      TranslationDate: '',
+    });
   });
 
   it('changes nothing when a CSV export is imported back', () => {

@@ -27,6 +27,9 @@ export type GlossaryImportRow = {
   // left it out, then leaves stored discussions alone. '' is a blank cell.
   translationUuid?: string;
   discussion?: string;
+  // When the translation was made, as the file gives it (free text, not parsed as a date).
+  // Stored in the translation's metadata as translationDate.
+  translationDate?: string;
 };
 
 export type GroupedTerm = {
@@ -70,6 +73,8 @@ const XLSX_COLUMNS: Record<string, keyof GlossaryImportRow> = {
   discussion: 'discussion',
   // The column's name in exports before it was renamed (2026-11-07).
   rationale: 'discussion',
+  translationdate: 'translationDate',
+  'translation date': 'translationDate',
 };
 
 // PapaParse is isomorphic — safe to call in browser event handlers.
@@ -96,6 +101,7 @@ export function parseGlossaryCSV(csvText: string): GlossaryImportRow[] {
       ...(row.TranslationUUID !== undefined && { translationUuid: row.TranslationUUID.trim() }),
       // Discussion, or Rationale in a file exported before the rename (2026-11-07).
       ...((row.Discussion ?? row.Rationale) !== undefined && { discussion: (row.Discussion ?? row.Rationale).trim() }),
+      ...(row.TranslationDate !== undefined && { translationDate: row.TranslationDate.trim() }),
     }));
 }
 
@@ -206,7 +212,8 @@ export function chunkGroupsToRows(groups: GroupedTerm[]): GlossaryImportRow[][] 
 // The translation a file row describes, as both the importer and the import preview read it,
 // so the preview shows what the import will store. `id` is the file's TranslationUUID, which
 // only an update of that same stored translation uses (see mergeTranslationsWithStatus).
-// Blank passages and author are null; a blank Discussion is null and a missing column undefined.
+// Blank passages and author are null; a blank Discussion or TranslationDate is null and a missing
+// column undefined.
 export function translationFromRow(row: GlossaryImportRow) {
   return {
     id: row.translationUuid || undefined,
@@ -217,5 +224,6 @@ export function translationFromRow(row: GlossaryImportRow) {
     targetText: row.englishSutraText || null,
     author: row.author || null,
     discussion: row.discussion === undefined ? undefined : row.discussion || null,
+    translationDate: row.translationDate === undefined ? undefined : row.translationDate || null,
   };
 }

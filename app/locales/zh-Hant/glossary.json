@@ -52,12 +52,14 @@
       "translationUuidImport": "選填；下載的匯出檔中該譯詞的 ID。若資料列的 TranslationUUID 對應到條目中的某個譯詞，會<strong>更新該譯詞</strong>；其他資料列一律新增為新譯詞",
       "translationUuidReplace": "選填；會被忽略，因為所有譯詞都會重新寫入",
       "discussion": "選填；關於此譯詞的討論，例如選用此譯法的理由。資料列更新譯詞時，空白儲存格會清除已儲存的討論；省略此欄則全部保留。舊匯出檔的 Rationale 欄視同 Discussion",
+      "translationDate": "選填；此譯詞的翻譯日期，依原樣儲存（格式不限）。資料列更新譯詞時，空白儲存格會清除已儲存的日期；省略此欄則全部保留",
       "sourceTermUuidImport": "選填；下載的匯出檔中該條目的 ID，同一詞彙的每一列皆相同。將這些資料列連結到資料庫中既有的條目。舊匯出檔的 UUID 欄視同 SourceTermUUID",
       "sourceTermUuidReplace": "選填；將多列歸為同一條目，並保留該條目的 ID。舊匯出檔的 UUID 欄視同 SourceTermUUID"
     },
     "stepUpload": "<strong>上傳</strong> — 選擇 CSV 或 XLSX 檔案並點選<em>預覽</em>。兩種檔案都在您的瀏覽器中解析，不會將檔案資料傳送到伺服器，因此大型檔案也不會超過上傳大小限制。",
     "stepRepeat": "<strong>重複</strong>上述步驟，直到所有批次都已{{done}}。頂端的進度列會顯示目前進度。",
-    "discussion": "討論：{{discussion}}"
+    "discussion": "討論：{{discussion}}",
+    "translationDate": "翻譯日期：{{date}}"
   },
   "import": {
     "title": "匯入詞彙",

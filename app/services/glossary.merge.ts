@@ -29,6 +29,7 @@ export type MergeableTranslation = {
   targetText?: string | null;
   author?: string | null;
   discussion?: string | null;
+  translationDate?: string | null;
   updatedBy?: string;
   updatedAt?: string;
 };
@@ -59,7 +60,7 @@ export function translationKey(t: MergeableTranslation): string {
 }
 
 // What a file row says about a translation. An undefined field is one the file does not carry
-// (Discussion in a file without that column), which leaves the stored value alone; null or ''
+// (Discussion or TranslationDate in a file without that column), which leaves the stored value alone; null or ''
 // is a blank cell, which clears it.
 const FILE_CONTENT = [
   'term',
@@ -69,12 +70,13 @@ const FILE_CONTENT = [
   'targetText',
   'author',
   'discussion',
+  'translationDate',
 ] as const satisfies readonly (keyof MergeableTranslation)[];
 
 const blankAsNull = (value: string | null | undefined) => (value === '' || value === undefined ? null : value);
 
 // What makes two translations the same record, for the duplicate flag: every field the file
-// carries except the discussion, compared exactly (no trimming or lowercasing); a blank cell and
+// carries except the discussion and the translation date, compared exactly (no trimming or lowercasing); a blank cell and
 // an empty stored value are equal.
 const ATTESTATION = ['term', 'sourceName', 'volume', 'sourceText', 'targetText', 'author'] as const;
 

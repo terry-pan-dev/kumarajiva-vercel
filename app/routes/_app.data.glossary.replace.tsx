@@ -127,6 +127,9 @@ function GlossaryTermCard({ group }: { group: GroupedTerm }) {
                   {t('chunked.discussion', { discussion: tr.discussion })}
                 </p>
               )}
+              {tr.translationDate && (
+                <p className="text-muted-foreground">{t('chunked.translationDate', { date: tr.translationDate })}</p>
+              )}
             </div>
           ))}
         </div>

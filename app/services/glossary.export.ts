@@ -23,6 +23,7 @@ export const GLOSSARY_EXPORT_HEADERS = [
   'Author',
   'Phonetic',
   'Discussion',
+  'TranslationDate',
   'SourceTermUUID',
 ] as const;
 
@@ -48,6 +49,7 @@ export function glossariesToExportRows(glossaries: ExportableGlossary[]): Glossa
       Author: t.author ?? '',
       Phonetic: glossary.phonetic ?? '',
       Discussion: t.discussion ?? '',
+      TranslationDate: t.translationDate ?? '',
       // Picks the entry the row belongs to; replace keeps it as the entry's id.
       SourceTermUUID: glossary.id ?? '',
     })),

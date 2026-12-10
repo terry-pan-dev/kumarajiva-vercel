@@ -48,6 +48,7 @@ const CONTENT_FIELDS = [
   'partOfSpeech',
   'phonetic',
   'discussion',
+  'translationDate',
 ] as const satisfies readonly (keyof GlossaryTranslation)[];
 
 // Null and absent are the same: both are "not given".

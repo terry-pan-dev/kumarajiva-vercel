@@ -56,12 +56,14 @@
       "translationUuidImport": "optional; the translation’s ID from a downloaded export. A row whose TranslationUUID names one of the entry’s translations <strong>updates that translation</strong>; every other row is added as a new translation",
       "translationUuidReplace": "optional; ignored, since every translation is written anew",
       "discussion": "optional; discussion of this translation, e.g. why this rendering was chosen. A blank cell clears a stored discussion when the row updates a translation; leaving the column out keeps them all. A Rationale column (older exports) is read as Discussion",
+      "translationDate": "optional; when this translation was made, stored as written (any format). A blank cell clears a stored date when the row updates a translation; leaving the column out keeps them all",
       "sourceTermUuidImport": "optional; the entry’s ID from a downloaded export, the same on every row of that term. Links the rows to that existing entry. A UUID column (older exports) is read as SourceTermUUID",
       "sourceTermUuidReplace": "optional; groups rows into one entry and preserves the entry’s ID. A UUID column (older exports) is read as SourceTermUUID"
     },
     "stepUpload": "<strong>Upload</strong> — select your CSV or XLSX file and click <em>Preview</em>. Both file types are parsed locally in your browser — no file data is sent to the server, so large files are handled without hitting upload size limits.",
     "stepRepeat": "<strong>Repeat</strong> until all chunks are {{done}}. The progress bar at the top tracks how far along you are.",
-    "discussion": "Discussion: {{discussion}}"
+    "discussion": "Discussion: {{discussion}}",
+    "translationDate": "Translated: {{date}}"
   },
   "import": {
     "title": "Import Glossary",

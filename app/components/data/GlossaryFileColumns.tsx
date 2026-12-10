@@ -31,6 +31,7 @@ const SHARED_COLUMNS = [
   ['Author', 'author'],
   ['Phonetic', 'phonetic'],
   ['Discussion', 'discussion'],
+  ['TranslationDate', 'translationDate'],
 ] as const;
 
 export function GlossaryFileColumns({ variant }: { variant: 'import' | 'replace' }) {
