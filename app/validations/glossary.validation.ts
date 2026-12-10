@@ -28,6 +28,9 @@ const translationFormFields = {
   partOfSpeech: z.string().nullish(),
   phonetic: z.string().nullish(),
   discussion: discussionSchema,
+  // No input in the form yet: carried from its default values, like each translation's id, so a
+  // save keeps the stored date instead of clearing it.
+  translationDate: z.string().nullish(),
 };
 
 // The edit form. The term's author (who created the entry) and its discussion (only ever blank,

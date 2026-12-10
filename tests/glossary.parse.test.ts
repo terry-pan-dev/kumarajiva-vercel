@@ -214,6 +214,41 @@ describe('parseGlossaryXLSX — TranslationUUID and Discussion', () => {
   });
 });
 
+describe('the TranslationDate column', () => {
+  const header = 'ChineseTerm,EnglishTerm';
+
+  it('reads it from a CSV, trimmed, and leaves it out when the file has no such column', () => {
+    const [dated] = parseGlossaryCSV(`${header},TranslationDate\n法,Dharma, 2024-05-01 \n`);
+    expect(dated.translationDate).toBe('2024-05-01');
+    const [undated] = parseGlossaryCSV(`${header}\n法,Dharma\n`);
+    expect(undated).not.toHaveProperty('translationDate');
+  });
+
+  it('reads it from an XLSX, under either header spelling', async () => {
+    const { utils, write } = await import('xlsx');
+    for (const heading of ['TranslationDate', 'translation date']) {
+      const workbook = utils.book_new();
+      utils.book_append_sheet(
+        workbook,
+        utils.aoa_to_sheet([
+          ['ChineseTerm', 'EnglishTerm', heading],
+          ['法', 'Dharma', '2024-05-01'],
+        ]),
+        'Glossary',
+      );
+      const file = new File([write(workbook, { type: 'array', bookType: 'xlsx' })], 'glossary.xlsx');
+      const [row] = await parseGlossaryXLSX(file);
+      expect(row.translationDate).toBe('2024-05-01');
+    }
+  });
+
+  it('gives the translation a date, null for a blank cell and undefined without the column', () => {
+    expect(translationFromRow(makeRow({ chineseTerm: '法', translationDate: '2024' })).translationDate).toBe('2024');
+    expect(translationFromRow(makeRow({ chineseTerm: '法', translationDate: '' })).translationDate).toBeNull();
+    expect(translationFromRow(makeRow({ chineseTerm: '法' })).translationDate).toBeUndefined();
+  });
+});
+
 // The entry's id was the UUID column, first, until 2026-11-07; it is now SourceTermUUID, last.
 describe('the entry id column — SourceTermUUID, or UUID in older files', () => {
   const xlsxFile = async (aoa: string[][]) => {

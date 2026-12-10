@@ -55,6 +55,7 @@ type ExistingGlossary = {
         targetText?: string | null;
         author?: string | null;
         discussion?: string | null;
+        translationDate?: string | null;
       }>
     | null
     | undefined;
@@ -179,6 +180,7 @@ function GlossaryTermCard({ group, variant }: TermCardProps) {
     targetText: t.targetText ?? null,
     author: t.author ?? null,
     discussion: t.discussion ?? null,
+    translationDate: t.translationDate ?? null,
   }));
 
   // Mirrors the server's merge in importGlossaries (same rows, same translationFromRow), so the
@@ -255,6 +257,9 @@ function GlossaryTermCard({ group, variant }: TermCardProps) {
                 <p className="text-muted-foreground line-clamp-3">
                   {t('chunked.discussion', { discussion: tr.discussion })}
                 </p>
+              )}
+              {tr.translationDate && (
+                <p className="text-muted-foreground">{t('chunked.translationDate', { date: tr.translationDate })}</p>
               )}
             </div>
           ))}

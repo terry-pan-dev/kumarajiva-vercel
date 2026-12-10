@@ -287,6 +287,18 @@ describe('mergeTranslationsWithStatus — by TranslationUUID', () => {
     expect(changed).toMatchObject({ status: 'updated', translation: { discussion: 'because' } });
   });
 
+  it('leaves the translation date alone without a TranslationDate column, and sets or clears it with one', () => {
+    const a = stored('t1', 'Buddha', { translationDate: '2024' });
+    const absent = mergeTranslationsWithStatus([a], [fileRow('Buddha', { id: 't1', translationDate: undefined })])[0];
+    expect(absent).toMatchObject({ status: 'kept', translation: { translationDate: '2024' } });
+
+    const blank = mergeTranslationsWithStatus([a], [fileRow('Buddha', { id: 't1', translationDate: null })])[0];
+    expect(blank).toMatchObject({ status: 'updated', translation: { translationDate: null } });
+
+    const changed = mergeTranslationsWithStatus([a], [fileRow('Buddha', { id: 't1', translationDate: '2025' })])[0];
+    expect(changed).toMatchObject({ status: 'updated', translation: { translationDate: '2025' } });
+  });
+
   it('appends a row whose id names none of the term’s translations, without the id', () => {
     const a = stored('t1', 'Buddha');
     const merged = mergeTranslationsWithStatus(

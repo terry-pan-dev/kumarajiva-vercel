@@ -46,7 +46,12 @@ const translation = (extra: Partial<GlossaryTranslation> = {}): GlossaryTranslat
 describe('toGlossaryTranslation', () => {
   it('maps every column to its read-shape field', () => {
     expect(
-      toGlossaryTranslation(row({ discussion: 'why', metadata: { partOfSpeech: 'noun', phonetic: 'bud-dha' } })),
+      toGlossaryTranslation(
+        row({
+          discussion: 'why',
+          metadata: { partOfSpeech: 'noun', phonetic: 'bud-dha', translationDate: '2024-05-01' },
+        }),
+      ),
     ).toEqual({
       id: 't1',
       term: 'Buddha',
@@ -58,6 +63,7 @@ describe('toGlossaryTranslation', () => {
       author: '翻譯團隊',
       partOfSpeech: 'noun',
       phonetic: 'bud-dha',
+      translationDate: '2024-05-01',
       discussion: 'why',
       updatedBy: 'user-1',
       updatedAt: '2025-06-01T10:00:00.000Z',
@@ -65,16 +71,21 @@ describe('toGlossaryTranslation', () => {
   });
 
   // The edit form keeps a null but posts '' for an absent field; '' would read as an edit.
-  it('gives partOfSpeech and phonetic as null, not absent, when there is no metadata', () => {
+  it('gives partOfSpeech, phonetic and translationDate as null, not absent, when there is no metadata', () => {
     const read = toGlossaryTranslation(row());
     expect(read.partOfSpeech).toBeNull();
     expect(read.phonetic).toBeNull();
+    expect(read.translationDate).toBeNull();
   });
 });
 
 describe('translationContent', () => {
   it('maps every content field to its column', () => {
-    expect(translationContent(translation({ discussion: 'why', partOfSpeech: 'noun', phonetic: 'bud-dha' }))).toEqual({
+    expect(
+      translationContent(
+        translation({ discussion: 'why', partOfSpeech: 'noun', phonetic: 'bud-dha', translationDate: '2024-05-01' }),
+      ),
+    ).toEqual({
       language: 'english',
       term: 'Buddha',
       sourceName: '華嚴經',
@@ -83,12 +94,14 @@ describe('translationContent', () => {
       targetText: 'The Buddha told Ānanda',
       author: '翻譯團隊',
       discussion: 'why',
-      metadata: { partOfSpeech: 'noun', phonetic: 'bud-dha' },
+      metadata: { partOfSpeech: 'noun', phonetic: 'bud-dha', translationDate: '2024-05-01' },
     });
   });
 
   it('stores no metadata for empty partOfSpeech and phonetic, as migration 08 does', () => {
-    expect(translationContent(translation({ partOfSpeech: '', phonetic: '  ' })).metadata).toBeNull();
+    expect(
+      translationContent(translation({ partOfSpeech: '', phonetic: '  ', translationDate: '' })).metadata,
+    ).toBeNull();
     expect(translationContent(translation({ partOfSpeech: 'noun', phonetic: '' })).metadata).toEqual({
       partOfSpeech: 'noun',
     });

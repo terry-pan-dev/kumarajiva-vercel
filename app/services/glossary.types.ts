@@ -30,6 +30,9 @@ export type GlossaryTranslation = {
   // Notes on this translation, e.g. why this rendering was chosen. Was `rationale` until
   // 2026-11-07. Not the term's own `discussion` (GlossaryTerm).
   discussion?: string | null;
+  // When the translation was made, free text as given (file column TranslationDate). Stored in
+  // the row's metadata.
+  translationDate?: string | null;
   updatedBy: string;
   // ISO timestamp.
   updatedAt: string;

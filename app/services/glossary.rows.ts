@@ -4,7 +4,7 @@
 // Fields with the same name on both sides map straight across. The rest:
 //
 //   row            read shape
-//   metadata       partOfSpeech, phonetic (stored only when non-empty)
+//   metadata       partOfSpeech, phonetic, translationDate (stored only when non-empty)
 //   updatedAt      updatedAt, as an ISO string
 //   updatedBy      updatedBy
 import { type CreateGlossaryTranslation, type ReadGlossaryTranslation } from '~/drizzle/tables/glossary';
@@ -12,7 +12,7 @@ import { type CreateGlossaryTranslation, type ReadGlossaryTranslation } from '~/
 import { type StoredTranslation } from './glossary.diff';
 import { type GlossaryTranslation } from './glossary.types';
 
-// partOfSpeech and phonetic come back as null, not absent, when the row has none. The edit form
+// partOfSpeech, phonetic and translationDate come back as null, not absent, when the row has none. The edit form
 // posts '' for a field whose value is absent but keeps a null, and the diff tells '' from null:
 // absent would make every save look like an edit of every translation.
 export const toGlossaryTranslation = (row: ReadGlossaryTranslation): StoredTranslation => ({
@@ -26,6 +26,7 @@ export const toGlossaryTranslation = (row: ReadGlossaryTranslation): StoredTrans
   author: row.author,
   partOfSpeech: row.metadata?.partOfSpeech ?? null,
   phonetic: row.metadata?.phonetic ?? null,
+  translationDate: row.metadata?.translationDate ?? null,
   discussion: row.discussion,
   updatedBy: row.updatedBy,
   updatedAt: row.updatedAt.toISOString(),
@@ -39,6 +40,7 @@ export const translationContent = (translation: GlossaryTranslation) => {
   const metadata: Record<string, string> = {};
   if (nonEmpty(translation.partOfSpeech)) metadata.partOfSpeech = translation.partOfSpeech;
   if (nonEmpty(translation.phonetic)) metadata.phonetic = translation.phonetic;
+  if (nonEmpty(translation.translationDate)) metadata.translationDate = translation.translationDate;
   return {
     language: translation.language,
     term: translation.term,
